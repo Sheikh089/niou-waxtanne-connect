@@ -111,7 +111,7 @@ function AppLayout() {
       </main>
 
       {showNav && (
-        <nav className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2">
+        <nav className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-50 -translate-x-1/2">
           <div className="flex items-center gap-1 rounded-full glass-strong px-2 py-2 shadow-glow">
             {tabs.map((t) => {
               const active = t.exact ? pathname === t.to : pathname.startsWith(t.to);

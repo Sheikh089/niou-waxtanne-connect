@@ -12,7 +12,7 @@ function Logo({ className = "", size = "sm" }: { className?: string; size?: "sm"
   return (
     <Link to="/" className={`flex items-center gap-2.5 ${className}`}>
       <img src={logo} alt="Niou Waxtanne" className={`${h} w-auto object-contain drop-shadow-[0_0_20px_oklch(0.66_0.24_5/0.5)]`} />
-      <span className={`font-display font-bold tracking-tight ${size === "lg" ? "text-2xl" : "text-xl"}`}>
+      <span className={`whitespace-nowrap font-display font-bold tracking-tight ${size === "lg" ? "text-2xl" : "text-xl"}`}>
         Niou <span className="text-gradient-romantic">Waxtanne</span>
       </span>
     </Link>
@@ -22,11 +22,11 @@ function Logo({ className = "", size = "sm" }: { className?: string; size?: "sm"
 
 function Nav() {
   return (
-    <header className="fixed top-0 z-50 w-full">
+    <header className="fixed top-0 z-50 w-full pt-[env(safe-area-inset-top)]">
       <div className="mx-auto mt-4 flex max-w-7xl items-center justify-between rounded-2xl glass-strong px-5 py-3 mx-4 md:mx-auto md:px-6">
         <div className="flex items-center gap-2">
           <Logo />
-          <img src={flagSn.url} alt="Drapeau du Sénégal" width={28} height={28} className="h-7 w-7 shrink-0 rounded-full" />
+          <img src={flagSn.url} alt="Drapeau du Sénégal" width={28} height={28} className="hidden h-7 w-7 shrink-0 rounded-full sm:block" />
         </div>
         <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
           
@@ -38,8 +38,8 @@ function Nav() {
           <Link to="/auth" className="hidden rounded-full px-4 py-2 text-sm font-medium text-foreground/80 hover:text-foreground sm:block">
             Se connecter
           </Link>
-          <Link to="/auth" className="rounded-full bg-gradient-to-r from-[oklch(0.66_0.24_5)] to-[oklch(0.58_0.22_5)] px-5 py-2 text-sm font-semibold text-white shadow-glow transition hover:scale-105">
-            Créer un compte
+          <Link to="/auth" className="rounded-full bg-gradient-to-r from-[oklch(0.66_0.24_5)] to-[oklch(0.58_0.22_5)] px-4 py-2 text-sm font-semibold whitespace-nowrap text-white shadow-glow transition hover:scale-105 sm:px-5">
+            <span className="sm:hidden">S'inscrire</span><span className="hidden sm:inline">Créer un compte</span>
           </Link>
         </div>
       </div>
