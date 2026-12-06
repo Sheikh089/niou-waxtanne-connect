@@ -5,6 +5,7 @@ import testimonial1 from "@/assets/testimonial-1.jpg";
 import testimonial2 from "@/assets/testimonial-2.jpg";
 import testimonial3 from "@/assets/testimonial-3.jpg";
 import logo from "@/assets/logo.png";
+import flagSn from "@/assets/drapeau-senegal.png.asset.json";
 
 function Logo({ className = "", size = "sm" }: { className?: string; size?: "sm" | "lg" }) {
   const h = size === "lg" ? "h-12" : "h-9";
@@ -23,7 +24,10 @@ function Nav() {
   return (
     <header className="fixed top-0 z-50 w-full">
       <div className="mx-auto mt-4 flex max-w-7xl items-center justify-between rounded-2xl glass-strong px-5 py-3 mx-4 md:mx-auto md:px-6">
-        <Logo />
+        <div className="flex items-center gap-2">
+          <Logo />
+          <img src={flagSn.url} alt="Drapeau du Sénégal" width={28} height={28} className="h-7 w-7 shrink-0 rounded-full" />
+        </div>
         <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
           
           <a href="#how" className="hover:text-foreground transition">Comment ça marche</a>
@@ -56,6 +60,10 @@ function Hero() {
             <Sparkles className="h-3.5 w-3.5" />
             Rencontres africaines premium
           </div>
+          <span className="mb-4 inline-flex items-center gap-2 rounded-full glass px-3 py-1.5 text-xs font-semibold">
+            <img src={flagSn.url} alt="" width={20} height={20} className="h-5 w-5 rounded-full" />
+            100% sénégalais
+          </span>
           <h1 className="font-display text-5xl font-bold leading-[1.05] sm:text-6xl lg:text-7xl">
             Rencontrez.<br />
             Discutez.<br />
@@ -579,6 +587,10 @@ function Footer() {
             <Logo />
             <p className="mt-4 max-w-xs text-sm text-muted-foreground">
               L'app de rencontres africaines premium pour des relations sérieuses et authentiques.
+            </p>
+            <p className="mt-3 inline-flex items-center gap-2 text-sm font-semibold">
+              <img src={flagSn.url} alt="Drapeau du Sénégal" width={20} height={20} className="h-5 w-5 rounded-full" />
+              Fièrement 100% sénégalais
             </p>
             <div className="mt-6 flex items-center gap-3">
               {["IG", "TT", "FB", "X"].map((s) => (
