@@ -27,7 +27,7 @@ function Nav() {
         <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
           
           <a href="#how" className="hover:text-foreground transition">Comment ça marche</a>
-          <a href="#pricing" className="hover:text-foreground transition">Premium</a>
+          <a href="#pricing" className="hover:text-foreground transition">Gratuit</a>
           <a href="#testimonials" className="hover:text-foreground transition">Témoignages</a>
         </nav>
         <div className="flex items-center gap-2">
@@ -263,71 +263,33 @@ function Testimonials() {
 }
 
 function Pricing() {
-  const plans = [
-    {
-      name: "Gratuit", price: "0", suffix: "FCFA", desc: "Pour commencer l'aventure",
-      features: ["Création de profil", "Swipe quotidien limité", "Messages avec vos matches", "Stories utilisateurs"],
-      cta: "Commencer", highlight: false,
-    },
-    {
-      name: "Gold", price: "4 900", suffix: "FCFA / mois", desc: "Boostez vos rencontres",
-      features: ["Voir qui vous aime", "Swipes illimités", "5 Super Likes / jour", "Boost mensuel", "Filtres avancés"],
-      cta: "Passer Gold", highlight: true,
-    },
-    {
-      name: "Platinum", price: "9 900", suffix: "FCFA / mois", desc: "L'expérience ultime",
-      features: ["Tout Gold inclus", "Messages prioritaires", "Profil vérifié exclusif", "Boost hebdomadaire", "Visibilité maximale"],
-      cta: "Passer Platinum", highlight: false,
-    },
-  ];
+  const features = ["Création de profil", "Swipes illimités", "Messages avec vos matches", "Voir qui vous aime", "Super Likes", "Filtres avancés", "Stories utilisateurs", "Profil vérifié"];
   return (
     <section id="pricing" className="relative py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="mb-3 text-xs font-medium uppercase tracking-widest text-gold">Abonnements</p>
+          <p className="mb-3 text-xs font-medium uppercase tracking-widest text-gold">100% gratuit</p>
           <h2 className="font-display text-4xl font-bold sm:text-5xl">
-            Choisissez votre <span className="text-gradient-gold">expérience</span>
+            Aucun <span className="text-gradient-gold">abonnement</span>
           </h2>
+          <p className="mt-4 text-muted-foreground">Toutes les fonctionnalités sont gratuites, pour tout le monde.</p>
         </div>
-
-        <div className="mt-16 grid gap-6 md:grid-cols-3">
-          {plans.map((p) => (
-            <div
-              key={p.name}
-              className={`relative rounded-3xl p-8 ${
-                p.highlight
-                  ? "glass-strong ring-2 ring-[oklch(0.66_0.24_5)] shadow-glow"
-                  : "glass"
-              }`}
-            >
-              {p.highlight && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-[oklch(0.66_0.24_5)] to-[oklch(0.58_0.22_5)] px-4 py-1 text-xs font-semibold text-white">
-                  Le plus populaire
-                </div>
-              )}
-              <h3 className="font-display text-2xl font-semibold">{p.name}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
-              <div className="mt-6 flex items-baseline gap-1">
-                <span className="font-display text-5xl font-bold">{p.price}</span>
-                <span className="text-sm text-muted-foreground">{p.suffix}</span>
-              </div>
-              <ul className="mt-6 space-y-3 text-sm">
-                {p.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[oklch(0.78_0.2_5)]" />
-                    <span className="text-foreground/90">{f}</span>
-                  </li>
-                ))}
-              </ul>
-              <button className={`mt-8 w-full rounded-full py-3 font-semibold transition ${
-                p.highlight
-                  ? "bg-gradient-to-r from-[oklch(0.66_0.24_5)] to-[oklch(0.58_0.22_5)] text-white hover:scale-[1.02]"
-                  : "glass hover:bg-white/10 text-foreground"
-              }`}>
-                {p.cta}
-              </button>
-            </div>
-          ))}
+        <div className="mx-auto mt-16 max-w-xl rounded-3xl glass-strong p-8 ring-2 ring-[oklch(0.66_0.24_5)] shadow-glow">
+          <div className="flex items-baseline justify-center gap-1">
+            <span className="font-display text-5xl font-bold">0</span>
+            <span className="text-sm text-muted-foreground">FCFA, pour toujours</span>
+          </div>
+          <ul className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
+            {features.map((f) => (
+              <li key={f} className="flex items-start gap-2">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[oklch(0.78_0.2_5)]" />
+                <span className="text-foreground/90">{f}</span>
+              </li>
+            ))}
+          </ul>
+          <Link to="/auth" className="mt-8 block w-full rounded-full bg-gradient-to-r from-[oklch(0.66_0.24_5)] to-[oklch(0.58_0.22_5)] py-3 text-center font-semibold text-white transition hover:scale-[1.02]">
+            Créer mon profil gratuit
+          </Link>
         </div>
       </div>
     </section>
@@ -630,7 +592,7 @@ function Footer() {
             <h4 className="font-display text-sm font-semibold text-foreground">Produit</h4>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               
-              <li><a href="#pricing" className="hover:text-foreground">Premium</a></li>
+              <li><a href="#pricing" className="hover:text-foreground">Gratuit</a></li>
               <li><a href="#how" className="hover:text-foreground">Comment ça marche</a></li>
               <li><a href="#security" className="hover:text-foreground">Sécurité</a></li>
             </ul>
